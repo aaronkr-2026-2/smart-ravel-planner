@@ -2,381 +2,750 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Travel Planner</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviora Travel | Explore the World</title>
+<style>
+:root {
+  --blue: #0878e8;
+  --dark: #10233f;
+  --muted: #68778c;
+  --light: #f4f7fb;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--dark);
+  background: white;
+}
+a { text-decoration: none; color: inherit; }
+button, input, select { font: inherit; }
+.container { width: min(1180px, 92%); margin: auto; }
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: -1px;
+}
+.logo span { color: var(--dark); }
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-right select {
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 9px;
+  background: white;
+  color: var(--dark);
+}
+nav {
+  display: flex;
+  gap: 30px;
+  padding: 0 0 17px;
+  overflow-x: auto;
+}
+nav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #56647a;
+  white-space: nowrap;
+}
+nav a:hover, nav a.active { color: var(--blue); }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f7fc;
-            color: #1e293b;
-        }
 
-        header {
-            background: linear-gradient(120deg, #102a43, #1677a8);
-            color: white;
-            padding: 25px 8%;
-        }
+.hero {
+  background:
+    linear-gradient(90deg, rgba(5, 29, 66, 0.88), rgba(5, 29, 66, 0.25)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800")
+    center 48% / cover no-repeat;
+  color: white;
+  padding: 90px 0 130px;
+  min-height: 390px;
+}
 
-        .logo {
-            font-size: 26px;
-            font-weight: bold;
-        }
+.hero h1 {
+  font-size: clamp(34px, 5vw, 53px);
+  max-width: 650px;
+  line-height: 1.13;
+  margin-bottom: 18px;
+}
+.hero p {
+  color: #d9eaff;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.search-area { margin-top: -55px; position: relative; }
+.search-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 10px 35px #10233f1c;
+}
+.tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 17px;
+  margin-bottom: 20px;
+}
+.tab {
+  border: none;
+  background: #f1f5f9;
+  color: #526176;
+  padding: 11px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.tab.active { background: var(--blue); color: white; }
 
-        .hero {
-            text-align: center;
-            padding: 55px 20px 35px;
-        }
+.flight-options {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.field input, .field select {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: white;
+  color: var(--dark);
+}
+.field input:focus, .field select:focus { border-color: var(--blue); }
+.search-button {
+  margin-top: 18px;
+  width: 100%;
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.search-button:hover { background: #0565c5; }
 
-        .hero h1 {
-            font-size: 36px;
-            color: #123b63;
-            margin-bottom: 15px;
-        }
+section.content-section { padding: 65px 0; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+.section-heading h2 { font-size: 27px; }
+.section-heading p { color: var(--muted); margin-top: 7px; }
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.destination {
+  height: 230px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+.destination {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-        .hero p {
-            color: #64748b;
-            font-size: 17px;
-        }
+.destination:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+.destination:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, #000a);
+}
+.destination div {
+  position: absolute;
+  bottom: 20px;
+  left: 18px;
+  z-index: 1;
+}
+.destination h3 { font-size: 22px; margin-bottom: 5px; }
+.destination p { font-size: 13px; }
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.feature {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+.feature .symbol { font-size: 29px; margin-bottom: 15px; }
+.feature h3 { margin-bottom: 9px; }
+.feature p { color: var(--muted); line-height: 1.6; font-size: 14px; }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto 60px;
-            padding: 35px;
-            background: white;
-            border-radius: 18px;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.07);
-        }
 
-        h2 {
-            color: #123b63;
-            margin-bottom: 12px;
-        }
 
-        .description {
-            color: #64748b;
-            margin-bottom: 25px;
-        }
+footer {
+  background: #10233f;
+  color: white;
+  padding: 45px 0;
+}
+footer p { color: #bdc9d8; margin-top: 12px; font-size: 14px; }
+.hidden { display: none; }
 
-        label {
-            display: block;
-            font-weight: bold;
-            margin: 18px 0 8px;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 9px;
-            font-size: 15px;
-            background: white;
-        }
-
-        input:focus, select:focus {
-            outline: none;
-            border-color: #1677d2;
-            box-shadow: 0 0 0 3px rgba(22,119,210,0.12);
-        }
-
-        button {
-            width: 100%;
-            margin-top: 28px;
-            padding: 16px;
-            background: #1677d2;
-            color: white;
-            border: none;
-            border-radius: 9px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #105da8;
-        }
-
-        button:disabled {
-            background: #94a3b8;
-            cursor: wait;
-        }
-
-        #result {
-            display: none;
-            margin-top: 30px;
-        }
-
-        .summary {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin: 20px 0;
-        }
-
-        .summary-card {
-            background: #eff6ff;
-            padding: 20px;
-            border-radius: 12px;
-        }
-
-        .summary-card span {
-            display: block;
-            color: #64748b;
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .summary-card strong {
-            color: #123b63;
-            font-size: 21px;
-        }
-
-        .day-card {
-            background: #f8fafc;
-            border-left: 4px solid #1677d2;
-            padding: 18px;
-            margin-top: 14px;
-            border-radius: 8px;
-        }
-
-        .day-card h3 {
-            color: #123b63;
-            margin-bottom: 8px;
-        }
-
-        .day-card p {
-            color: #475569;
-            line-height: 1.6;
-        }
-
-        #error {
-            color: #dc2626;
-            margin-top: 18px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #64748b;
-        }
-
-        @media (max-width: 600px) {
-            .hero h1 {
-                font-size: 28px;
-            }
-
-            .container {
-                margin: 0 12px 35px;
-                padding: 22px;
-            }
-
-            .summary {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+@media(max-width: 800px) {
+  .fields { grid-template-columns: repeat(2, 1fr); }
+  .destination-grid { grid-template-columns: repeat(2, 1fr); }
+  .features { grid-template-columns: 1fr; }
+}
+@media(max-width: 500px) {
+  .topbar { height: 65px; }
+  .logo { font-size: 22px; }
+  .header-right { gap: 5px; }
+  .header-right select { padding: 8px 5px; font-size: 12px; }
+  nav { gap: 20px; }
+  .hero { padding: 55px 0 85px; }
+  .search-card { padding: 16px; }
+  .fields { grid-template-columns: 1fr; }
+  .destination-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .destination { height: 175px; }
+}
+</style>
 </head>
-
 <body>
 
 <header>
-    <div class="logo">✈ Smart Travel Planner</div>
+  <div class="container">
+    <div class="topbar">
+      <a href="#" class="logo">AVIORA<span> TRAVEL</span></a>
+      <div class="header-right">
+        <select id="language" aria-label="Language">
+          <option value="en">🌐 EN</option>
+          <option value="uz">🌐 UZ</option>
+          <option value="ko">🌐 KO</option>
+          <option value="ru">🌐 RU</option>
+        </select>
+        <select id="currency" aria-label="Currency">
+          <option>USD</option>
+          <option>KRW</option>
+          <option>UZS</option>
+          <option>EUR</option>
+          <option>JPY</option>
+        </select>
+      </div>
+    </div>
+    <nav>
+      <a href="#" class="active">Flights</a>
+      <a href="#search" onclick="setTab('hotels')">Hotels</a>
+      <a href="#search" onclick="setTab('trains')">Trains</a>
+      <a href="#search" onclick="setTab('cars')">Cars</a>
+      <a href="#search" onclick="setTab('things')">Things to do</a>
+      <a href="#planner">Trip planner</a>
+    </nav>
+  </div>
 </header>
 
-<section class="hero">
-    <h1>Plan Your Next Adventure</h1>
-    <p>Create your travel plan and manage your budget easily.</p>
-</section>
+<main>
+  <div class="hero">
+    <div class="container">
+      <h1 id="heroTitle">Your journey begins with Aviora</h1>
+      <p id="heroText">Discover amazing destinations. Compare travel options.<br>Make every journey unforgettable.</p>
+    </div>
+  </div>
 
-<main class="container">
+  <div class="container search-area" id="search">
+    <div class="search-card">
+      <div class="tabs">
+        <button class="tab active" onclick="setTab('flights')" id="tab-flights">✈ Flights</button>
+        <button class="tab" onclick="setTab('hotels')" id="tab-hotels">⌂ Hotels</button>
+        <button class="tab" onclick="setTab('trains')" id="tab-trains">🚄 Trains</button>
+        <button class="tab" onclick="setTab('cars')" id="tab-cars">🚗 Cars</button>
+        <button class="tab" onclick="setTab('things')" id="tab-things">◎ Things to do</button>
+      </div>
 
-    <h2>Create Your Travel Plan</h2>
-    <p class="description">
-        Enter your travel details to generate your itinerary.
-    </p>
+      <div id="flightForm">
+        <div class="flight-options">
+          <label><input type="radio" name="triptype" value="round" checked> Round trip</label>
+          <label><input type="radio" name="triptype" value="oneway"> One way</label>
+        </div>
+        <div class="fields">
+          <div class="field">
+            <label>FROM</label>
+            <input id="from" list="cities" placeholder="Seoul (ICN)">
+          </div>
+          <div class="field">
+            <label>TO</label>
+            <input id="to" list="cities" placeholder="Tashkent (TAS)">
+          </div>
+          <datalist id="cities">
+            <option value="Seoul (ICN)">
+            <option value="Tashkent (TAS)">
+            <option value="Tokyo (NRT)">
+            <option value="Osaka (KIX)">
+            <option value="Taipei (TPE)">
+            <option value="Bangkok (BKK)">
+            <option value="Singapore (SIN)">
+            <option value="Dubai (DXB)">
+            <option value="Istanbul (IST)">
+            <option value="London (LHR)">
+            <option value="Paris (CDG)">
+            <option value="New York (JFK)">
+            <option value="Hong Kong (HKG)">
+            <option value="Beijing (PEK)">
+            <option value="Guangzhou (CAN)">
+            <option value="Hanoi (HAN)">
+            <option value="Kuala Lumpur (KUL)">
+          </datalist>
+          <div class="field">
+            <label>DEPARTURE</label>
+            <input type="date" id="departure">
+          </div>
+          <div class="field" id="returnField">
+            <label>RETURN</label>
+            <input type="date" id="return">
+          </div>
+        </div>
+        <div class="fields" style="margin-top:12px">
+          <div class="field">
+            <label>TRAVELERS</label>
+            <select id="travelers">
+              <option value="1">1 Adult</option>
+              <option value="2">2 Adults</option>
+              <option value="3">3 Adults</option>
+              <option value="4">4 Adults</option>
+              <option value="5">5 Adults</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>CLASS</label>
+            <select id="flightClass">
+              <option value="economy">Economy</option>
+              <option value="business">Business</option>
+              <option value="first">First class</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:block;margin-top:15px;color:#68778c;font-size:14px">
+          <input type="checkbox" id="nonstop"> Direct flights only
+        </label>
+      </div>
 
-    <form id="travelForm">
+      <div id="hotelForm" class="hidden">
+        <div class="fields">
+          <div class="field">
+            <label>DESTINATION</label>
+            <input id="hotelCity" placeholder="Where are you going?">
+          </div>
+          <div class="field">
+            <label>CHECK-IN</label>
+            <input type="date" id="checkin">
+          </div>
+          <div class="field">
+            <label>CHECK-OUT</label>
+            <input type="date" id="checkout">
+          </div>
+          <div class="field">
+            <label>GUESTS</label>
+            <select id="guests">
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+        </div>
+      </div>
 
-        <label for="destination">Destination</label>
-        <input
-            type="text"
-            id="destination"
-            placeholder="e.g. Da Nang, Vietnam"
-            required
-        >
+      <div id="otherForm" class="hidden">
+        <div class="fields">
+          <div class="field">
+            <label>DESTINATION</label>
+            <input id="otherCity" placeholder="Enter city or destination">
+          </div>
+          <div class="field">
+            <label>DATE</label>
+            <input type="date" id="otherDate">
+          </div>
+        </div>
+      </div>
 
-        <label for="start_date">Start Date</label>
-        <input type="date" id="start_date" required>
+      <button class="search-button" onclick="searchTrip()" id="searchButton">Search Flights →</button>
+    </div>
+  </div>
 
-        <label for="end_date">End Date</label>
-        <input type="date" id="end_date" required>
+  <section class="content-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2>Explore popular destinations</h2>
+          <p>Get inspired for your next adventure</p>
+        </div>
+      </div>
+      <div class="destination-grid">
+        <a class="destination" href="https://www.trip.com/travel-guide/destination/tokyo-294/" style="background-image:url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=700')">
+          <div><h3>Tokyo</h3><p>Japan</p></div>
+        </a>
+        <a class="destination" href="https://www.trip.com/travel-guide/destination/paris-308/" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700')">
+          <div><h3>Paris</h3><p>France</p></div>
+        </a>
+        <a class="destination" href="https://www.trip.com/travel-guide/destination/bangkok-191/" style="background-image:url('https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=700')">
+          <div><h3>Bangkok</h3><p>Thailand</p></div>
+        </a>
+        <a class="destination" href="https://www.trip.com/travel-guide/destination/taipei-360/" style="background-image:url('https://images.unsplash.com/photo-1470004914212-05527e49370b?w=700')">
+          <div><h3>Taipei</h3><p>Taiwan</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-        <label for="budget">Total Budget (USD)</label>
-        <input type="number" id="budget" min="1" placeholder="500" required>
+  <section class="content-section" style="background:#f7f9fc">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2>Why travel with Aviora?</h2>
+          <p>Everything you need to plan your journey</p>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="symbol">✈️</div>
+          <h3>Easy travel search</h3>
+          <p>Find flights, hotels and travel experiences in one convenient place.</p>
+        </div>
+        <div class="feature">
+          <div class="symbol">🌍</div>
+          <h3>Explore the world</h3>
+          <p>Discover new destinations and get inspired for your next trip.</p>
+        </div>
+        <div class="feature">
+          <div class="symbol">🔎</div>
+          <h3>Search with Trip.com</h3>
+          <p>Continue to Trip.com to explore available travel options and bookings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <label for="travelers">Number of Travelers</label>
-        <input type="number" id="travelers" min="1" value="1" required>
-
-        <label for="travel_style">Travel Style</label>
-        <select id="travel_style">
-            <option value="adventure">Adventure</option>
-            <option value="relaxation">Relaxation</option>
-            <option value="cultural">Cultural</option>
-            <option value="budget">Budget</option>
-            <option value="luxury">Luxury</option>
-        </select>
-
-        <button type="submit" id="submitButton">
-            Generate Travel Plan
-        </button>
-
-    </form>
-
-    <p id="error"></p>
-
-    <section id="result">
-        <h2>Your Travel Plan</h2>
-        <div id="summary" class="summary"></div>
-
-        <h2>Daily Itinerary</h2>
-        <div id="itinerary"></div>
-    </section>
-
+  <section class="content-section" id="planner">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2>Plan your trip</h2>
+          <p>Create a simple travel itinerary with Aviora</p>
+        </div>
+      </div>
+      <div class="search-card">
+        <div class="fields">
+          <div class="field">
+            <label>DESTINATION</label>
+            <input id="planDestination" placeholder="e.g. Taiwan">
+          </div>
+          <div class="field">
+            <label>START DATE</label>
+            <input type="date" id="planStart">
+          </div>
+          <div class="field">
+            <label>END DATE</label>
+            <input type="date" id="planEnd">
+          </div>
+          <div class="field">
+            <label>BUDGET (USD)</label>
+            <input type="number" id="planBudget" placeholder="500">
+          </div>
+        </div>
+        <button class="search-button" onclick="createPlan()">Create my travel plan</button>
+        <div id="planResult" style="margin-top:18px;line-height:1.7"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
+<section class="content-section" id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <h2>Contact Aviora Travel</h2>
+        <p>We're here to help you plan your next journey.</p>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="symbol">📸</div>
+        <h3>Instagram</h3>
+        <p>Follow our travel stories and updates.</p>
+        <a href="https://instagram.com/avioratravel0" target="_blank"> @avioratravel0 →</a>
+      </div>
+
+      <div class="feature">
+        <div class="symbol">✈️</div>
+        <h3>Telegram</h3>
+        <p>Contact us directly on Telegram.</p>
+        <a href="https://t.me/avioratraveladmin" target="_blank">@avioratraveladmin →</a>
+      </div>
+
+      <div class="feature">
+        <div class="symbol">💬</div>
+        <h3>WhatsApp</h3>
+        <p>Message us for travel information.</p>
+        <a href="https://wa.me/998907491025" target="_blank">+998 90 749 10 25 →</a>
+      </div>
+
+      <div class="feature">
+        <div class="symbol">📧</div>
+        <h3>Email</h3>
+        <p>Send us your questions and requests.</p>
+        <a href="mailto:boriyevmustafo5@gmail.com">Send an email →</a>
+      </div>
+
+      <div class="feature">
+        <div class="symbol">🕒</div>
+        <h3>Working Hours</h3>
+        <p>Monday – Sunday</p>
+        <strong>08:00 – 18:00</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
-    © 2026 Smart Travel Planner. All rights reserved.
+  <div class="container">
+    <div class="logo" style="color:white">AVIORA TRAVEL</div>
+    <p>Explore more. Travel further. Discover the world.</p>
+    <p>© 2026 Aviora Travel. Travel search platform.</p>
+    <p>Flight and hotel searches continue on Trip.com.</p>
+  </div>
 </footer>
 
 <script>
-    
-const form = document.getElementById("travelForm");
+let currentTab = "flights";
 
-form.addEventListener("submit", async function(event) {
-    event.preventDefault();
+const translations = {
+  en: {
+    hero: "Your journey begins with Aviora",
+    text: "Discover amazing destinations. Compare travel options. Make every journey unforgettable.",
+    flights: "Flights", hotels: "Hotels", trains: "Trains",
+    cars: "Cars", things: "Things to do"
+  },
+  uz: {
+    hero: "Sayohatingiz Aviora bilan boshlanadi",
+    text: "Ajoyib manzillarni kashf eting. Sayohat imkoniyatlarini solishtiring.",
+    flights: "Aviachiptalar", hotels: "Mehmonxonalar", trains: "Poyezdlar",
+    cars: "Avtomobillar", things: "Ko‘ngilochar joylar"
+  },
+  ko: {
+    hero: "Aviora와 함께 여행을 시작하세요",
+    text: "멋진 여행지를 발견하고 다양한 여행 옵션을 비교하세요.",
+    flights: "항공권", hotels: "호텔", trains: "기차",
+    cars: "렌터카", things: "즐길 거리"
+  },
+  ru: {
+    hero: "Ваше путешествие начинается с Aviora",
+    text: "Откройте удивительные места и сравните варианты путешествий.",
+    flights: "Авиабилеты", hotels: "Отели", trains: "Поезда",
+    cars: "Автомобили", things: "Развлечения"
+  }
+};
 
-    const button = document.getElementById("submitButton");
-    const result = document.getElementById("result");
-    const error = document.getElementById("error");
-
-    error.textContent = "";
-    result.style.display = "none";
-
-    const travelData = {
-        destination: document.getElementById("destination").value.trim(),
-        start_date: document.getElementById("start_date").value,
-        end_date: document.getElementById("end_date").value,
-        budget: Number(document.getElementById("budget").value),
-        travelers: Number(document.getElementById("travelers").value),
-        travel_style: document.getElementById("travel_style").value
-    };
-
-    if (travelData.end_date <= travelData.start_date) {
-        error.textContent = "End date must be after start date.";
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Generating...";
-
-    try {
-        const response = await fetch("/plan", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(travelData)
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(
-                data.detail || "Something went wrong. Please try again."
-            );
-        }
-
-        const summary = document.getElementById("summary");
-        const itinerary = document.getElementById("itinerary");
-
-        summary.replaceChildren();
-        itinerary.replaceChildren();
-
-        function addSummary(label, value) {
-            const card = document.createElement("div");
-            card.className = "summary-card";
-
-            const title = document.createElement("span");
-            title.textContent = label;
-
-            const content = document.createElement("strong");
-            content.textContent = value;
-
-            card.append(title, content);
-            summary.appendChild(card);
-        }
-
-        addSummary("Destination", data.destination);
-        addSummary("Duration", data.duration + " days");
-        addSummary("Travelers", data.travelers);
-        addSummary("Total Budget", "$" + data.total_budget);
-        addSummary(
-            "Daily Budget Per Person",
-            "$" + data.daily_budget_per_person
-        );
-        addSummary("Travel Style", data.travel_style);
-
-        data.daily_itinerary.forEach(function(item) {
-            const card = document.createElement("div");
-            card.className = "day-card";
-
-            const title = document.createElement("h3");
-            title.textContent = item.title;
-
-            const date = document.createElement("p");
-            date.textContent = "Date: " + item.date;
-
-            const description = document.createElement("p");
-            description.textContent = item.description;
-
-            card.append(title, date, description);
-
-            if (item.activities && item.activities.length > 0) {
-                const list = document.createElement("ul");
-                list.style.margin = "12px 0 0 20px";
-
-                item.activities.forEach(function(activity) {
-                    const listItem = document.createElement("li");
-                    listItem.textContent = activity;
-                    listItem.style.marginBottom = "6px";
-                    list.appendChild(listItem);
-                });
-
-                card.appendChild(list);
-            }
-
-            itinerary.appendChild(card);
-        });
-
-        result.style.display = "block";
-        result.scrollIntoView({ behavior: "smooth" });
-
-    } catch (err) {
-        error.textContent = "Error: " + err.message;
-    } finally {
-        button.disabled = false;
-        button.textContent = "Generate Travel Plan";
-    }
+document.getElementById("language").addEventListener("change", function() {
+  const t = translations[this.value];
+  document.getElementById("heroTitle").textContent = t.hero;
+  document.getElementById("heroText").textContent = t.text;
+  document.getElementById("tab-flights").textContent = "✈ " + t.flights;
+  document.getElementById("tab-hotels").textContent = "⌂ " + t.hotels;
+  document.getElementById("tab-trains").textContent = "🚄 " + t.trains;
+  document.getElementById("tab-cars").textContent = "🚗 " + t.cars;
+  document.getElementById("tab-things").textContent = "◎ " + t.things;
+  localStorage.setItem("aviora-language", this.value);
 });
 
-</script>
+document.getElementById("currency").addEventListener("change", function() {
+  localStorage.setItem("aviora-currency", this.value);
+});
 
+const savedLanguage = localStorage.getItem("aviora-language");
+const savedCurrency = localStorage.getItem("aviora-currency");
+if (savedLanguage) document.getElementById("language").value = savedLanguage;
+if (savedCurrency) document.getElementById("currency").value = savedCurrency;
+
+function setTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  const selected = document.getElementById("tab-" + tab);
+  if (selected) selected.classList.add("active");
+
+  document.getElementById("flightForm").classList.toggle("hidden", tab !== "flights");
+  document.getElementById("hotelForm").classList.toggle("hidden", tab !== "hotels");
+  document.getElementById("otherForm").classList.toggle("hidden", !["trains","cars","things"].includes(tab));
+
+  const labels = {
+    flights: "Search Flights →",
+    hotels: "Search Hotels →",
+    trains: "Search Trains →",
+    cars: "Search Cars →",
+    things: "Explore Things to do →"
+  };
+  document.getElementById("searchButton").textContent = labels[tab];
+}
+
+function getAirportCode(value) {
+  const match = value.trim().match(/\(([A-Za-z]{3})\)/);
+  if (match) return match[1].toUpperCase();
+  if (/^[A-Za-z]{3}$/.test(value.trim())) return value.trim().toUpperCase();
+  return "";
+}
+
+function searchTrip() {
+  const currency = document.getElementById("currency").value;
+  let url = "";
+
+  if (currentTab === "flights") {
+    const from = getAirportCode(document.getElementById("from").value);
+    const to = getAirportCode(document.getElementById("to").value);
+    const departure = document.getElementById("departure").value;
+    const returnDate = document.getElementById("return").value;
+    const tripType = document.querySelector('input[name="triptype"]:checked').value;
+
+    if (!from || !to) {
+      alert("Please enter airport codes, e.g. Seoul (ICN) and Tashkent (TAS).");
+      return;
+    }
+    if (!departure) {
+      alert("Please select a departure date.");
+      return;
+    }
+    if (tripType === "round" && !returnDate) {
+      alert("Please select a return date.");
+      return;
+    }
+
+    const params = new URLSearchParams({
+      dcity: from,
+      acity: to,
+      ddate: departure,
+      triptype: tripType === "round" ? "rt" : "ow",
+      class: document.getElementById("flightClass").value,
+      quantity: document.getElementById("travelers").value,
+      curr: currency,
+      locale: "en-US"
+    });
+    if (tripType === "round") params.set("rdate", returnDate);
+    if (document.getElementById("nonstop").checked) params.set("nonstoponly", "true");
+    url = "https://www.trip.com/flights/showfarefirst?" + params.toString();
+  }
+
+  else if (currentTab === "hotels") {
+    const city = document.getElementById("hotelCity").value.trim();
+    const checkin = document.getElementById("checkin").value;
+    const checkout = document.getElementById("checkout").value;
+    if (!city || !checkin || !checkout) {
+      alert("Please enter destination and hotel dates.");
+      return;
+    }
+    const params = new URLSearchParams({
+      cityName: city,
+      checkin: checkin,
+      checkout: checkout,
+      adult: document.getElementById("guests").value,
+      curr: currency
+    });
+    url = "https://www.trip.com/hotels/list?" + params.toString();
+  }
+
+  else {
+    const city = document.getElementById("otherCity").value.trim();
+    if (!city) {
+      alert("Please enter a destination.");
+      return;
+    }
+    const paths = {
+      trains: "trains",
+      cars: "carhire",
+      things: "things-to-do"
+    };
+    url = "https://www.trip.com/" + paths[currentTab] + "/?keyword=" + encodeURIComponent(city);
+  }
+
+  window.open(url, "_blank", "noopener");
+}
+
+function createPlan() {
+  const destination = document.getElementById("planDestination").value.trim();
+  const start_date = document.getElementById("planStart").value;
+  const end_date = document.getElementById("planEnd").value;
+  const budget = Number(document.getElementById("planBudget").value || 0);
+
+  if (!destination || !start_date || !end_date) {
+    alert("Please enter destination and dates.");
+    return;
+  }
+
+  fetch("/plan", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      destination, start_date, end_date, budget,
+      travelers: 1, travel_style: "balanced"
+    })
+  })
+  .then(response => {
+    if (!response.ok) throw new Error("Planner API error");
+    return response.json();
+  })
+  .then(data => {
+    document.getElementById("planResult").textContent =
+      JSON.stringify(data, null, 2);
+  })
+  .catch(() => {
+    document.getElementById("planResult").textContent =
+      "Trip planner is temporarily unavailable. Flight and hotel search are still available.";
+  });
+}
+
+document.querySelectorAll('input[name="triptype"]').forEach(radio => {
+  radio.addEventListener("change", function() {
+    const round = this.value === "round";
+    document.getElementById("returnField").classList.toggle("hidden", !round);
+  });
+});
+</script>
 </body>
 </html>
